@@ -3,48 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Карманный антистресс — Кнопка хорошего настроения</title>
-    <!-- Подключение Tailwind CSS -->
+    <title>Ева — небольшой перерыв от суеты</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Подключение шрифта Inter и Nunito для мягкой типографики -->
+    <!-- Шрифты: Cormorant Garamond (акцентный) + Manrope (основной интерфейс) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Nunito', 'sans-serif'],
+                        sans: ['Manrope', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
                     },
                     colors: {
-                        cream: '#FFF9F5',
-                        peach: {
-                            50: '#FFF4EE',
-                            100: '#FFE6D6',
-                            200: '#FFD0B5',
-                            300: '#FFB38A',
-                            400: '#FF9259',
-                            500: '#F27435',
-                        },
-                        lavender: {
-                            50: '#F7F5FF',
-                            100: '#ECE8FF',
-                            200: '#DAD2FF',
-                            300: '#BFB0FF',
-                            400: '#9F87FF',
-                            500: '#8263F5',
-                        },
-                        ink: '#2D2638',
-                        muted: '#6E647D'
-                    },
-                    boxShadow: {
-                        'soft': '0 10px 30px -5px rgba(45, 38, 56, 0.06)',
-                        'card': '0 8px 24px rgba(159, 135, 255, 0.08)',
-                        'bubble': 'inset -3px -3px 8px rgba(130, 99, 245, 0.25), inset 3px 3px 8px rgba(255, 255, 255, 0.9), 0 4px 10px rgba(45, 38, 56, 0.08)',
-                        'bubble-popped': 'inset 2px 2px 6px rgba(45, 38, 56, 0.12)',
+                        pinkbg: '#F6DCE2',
+                        pinklight: '#FCEEF2',
+                        pinkmid: '#EBC4CE',
+                        burgundy: '#4A1220',
+                        burgundydark: '#360B16',
+                        burgundylight: '#6B1D31',
                     }
                 }
             }
@@ -53,544 +34,403 @@
 
     <style>
         body {
-            background-color: #FFF9F5;
-            background-image: 
-                radial-gradient(at 10% 10%, rgba(255, 230, 214, 0.65) 0px, transparent 50%),
-                radial-gradient(at 90% 20%, rgba(236, 232, 255, 0.7) 0px, transparent 50%),
-                radial-gradient(at 50% 90%, rgba(255, 244, 238, 0.8) 0px, transparent 60%);
-            color: #2D2638;
-            overflow-x: hidden;
+            background-color: #F6DCE2;
+            color: #4A1220;
+            /* Тонкая бумажная текстура-точка для живого журнального вида */
+            background-image: radial-gradient(#4A122014 1px, transparent 1px);
+            background-size: 18px 18px;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        /* Плавные анимации появления */
-        @keyframes floatSlow {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-6px); }
-        }
-        .animate-float {
-            animation: floatSlow 4s ease-in-out infinite;
+        /* Тактильная карточка с чётким контуром */
+        .editorial-card {
+            background-color: #FCEEF2;
+            border: 1.5px solid #4A1220;
+            box-shadow: 4px 4px 0px #4A1220;
         }
 
-        @keyframes popIn {
-            0% { opacity: 0; transform: scale(0.92) translateY(8px); }
-            100% { opacity: 1; transform: scale(1) translateY(0); }
+        /* Тактильная кнопка с эффектом физического нажатия */
+        .tactile-btn {
+            border: 1.5px solid #4A1220;
+            box-shadow: 3px 3px 0px #4A1220;
+            transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+            user-select: none;
         }
-        .animate-pop-in {
-            animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        /* Эффект перфорации для чека заботы */
-        .receipt-edge {
-            background-image: radial-gradient(circle at 10px 0, transparent 6px, #FFFFFF 6.5px);
-            background-size: 20px 12px;
-            background-repeat: repeat-x;
+        .tactile-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px #4A1220;
         }
 
         /* Пупырка */
-        .bubble-item {
-            transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.15s ease, box-shadow 0.15s ease;
+        .bubble-cell {
+            border: 1.5px solid #4A1220;
+            box-shadow: 2px 2px 0px #4A1220;
+            transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
             user-select: none;
-            -webkit-tap-highlight-color: transparent;
         }
-        .bubble-item:active:not(.popped) {
-            transform: scale(0.88);
+        .bubble-cell:active:not(.is-popped) {
+            transform: translate(1.5px, 1.5px);
+            box-shadow: 0.5px 0.5px 0px #4A1220;
         }
-        .bubble-item.popped {
-            transform: scale(0.92);
+        .bubble-cell.is-popped {
+            transform: translate(2px, 2px);
+            box-shadow: none;
+            background-color: #EBC4CE;
+            border-color: #4A122066;
         }
 
-        /* Частицы конфетти */
-        .particle {
-            position: fixed;
-            pointer-events: none;
-            z-index: 50;
-            will-change: transform, opacity;
+        /* Плавное появление блока */
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-slide {
+            animation: fadeSlide 0.25s ease-out forwards;
+        }
+
+        /* Пунктирная линия отрыва на купоне */
+        .ticket-divider {
+            border-top: 1.5px dashed #4A1220;
         }
     </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-lavender-200 selection:text-ink">
+<body class="min-h-screen py-6 px-4 sm:py-10">
 
-    <!-- Контейнер для частиц анимации -->
-    <div id="particles-container" class="fixed inset-0 pointer-events-none z-50 overflow-hidden"></div>
+    <!-- Центральный мобильный контейнер -->
+    <main class="max-w-[480px] mx-auto space-y-6">
 
-    <!-- Основной контейнер приложения -->
-    <div class="max-w-2xl mx-auto px-4 py-8 sm:py-12 space-y-6 sm:space-y-8">
+        <!-- Шапка -->
+        <header class="editorial-card rounded-2xl p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full border border-burgundy bg-pinkbg">
+                    карманный антистресс
+                </span>
 
-        <!-- Шапка и персонализация имени -->
-        <header class="bg-white/80 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-soft border border-white text-center relative">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-lavender-100 text-lavender-500 text-xs font-semibold tracking-wide mb-3">
-                <span>✨</span>
-                <span>КАРМАННЫЙ АНТИСТРЕСС</span>
-            </div>
-
-            <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-ink tracking-tight leading-snug">
-                <span id="greeting-prefix">Для тебя</span> — кнопка хорошего настроения
-            </h1>
-            <p class="text-muted text-sm sm:text-base mt-2 max-w-md mx-auto">
-                Небольшое место без лишнего шума, где можно выдохнуть, лопнуть весь негатив и забрать немного дофамина.
-            </p>
-
-            <!-- Блок персонализации имени -->
-            <div class="mt-5 pt-4 border-t border-peach-100/80 flex flex-col sm:flex-row items-center justify-center gap-2.5">
-                <label for="friend-name-input" class="text-xs font-medium text-muted">
-                    Кому отправляем:
-                </label>
-                <div class="flex items-center gap-2 w-full sm:w-auto justify-center">
+                <!-- Инлайн-поле имени (сразу заполнено как Ева) -->
+                <div class="flex items-center gap-1.5 text-xs">
+                    <span class="opacity-70">для:</span>
                     <input 
                         type="text" 
-                        id="friend-name-input" 
-                        maxlength="24"
-                        placeholder="Например: Ева или Для тебя" 
-                        class="w-48 sm:w-52 px-3.5 py-2 text-sm bg-cream border border-peach-200 rounded-xl text-ink placeholder:text-muted/50 focus:outline-none focus:border-lavender-400 focus:ring-2 focus:ring-lavender-200 transition"
+                        id="name-input" 
+                        value="Ева"
+                        maxlength="20"
+                        aria-label="Имя получателя"
+                        class="w-20 px-2 py-0.5 bg-pinkbg border border-burgundy rounded-md font-bold text-burgundy text-center focus:outline-none focus:bg-white transition"
                     >
-                    <button 
-                        id="clear-name-btn"
-                        type="button"
-                        title="Сбросить имя"
-                        class="px-3 py-2 text-xs font-medium text-muted hover:text-ink bg-peach-50 hover:bg-peach-100 rounded-xl transition cursor-pointer"
-                    >
-                        Сброс
-                    </button>
                 </div>
             </div>
+
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold leading-tight text-burgundydark">
+                <span id="header-name">Ева</span>, небольшой перерыв от суеты
+            </h1>
+            <p class="text-sm text-burgundy/85 mt-2 leading-relaxed">
+                Никаких длинных советов и лишнего шума — просто пара вещей, чтобы выдохнуть и переключить голову.
+            </p>
         </header>
 
-        <!-- Блок 1: Как ты себя чувствуешь сейчас? -->
-        <section class="bg-white/85 backdrop-blur-md rounded-3xl p-6 sm:p-7 shadow-soft border border-white">
-            <div class="flex items-center justify-between mb-4">
-                <h2 class="font-display text-lg sm:text-xl font-bold text-ink">
-                    1. Как ты себя чувствуешь сейчас?
-                </h2>
-                <span class="text-xs text-muted bg-cream px-2.5 py-1 rounded-full border border-peach-100">выбери состояние</span>
-            </div>
+        <!-- Секция 1: Переключатель состояния -->
+        <section class="editorial-card rounded-2xl p-5 sm:p-6">
+            <h2 class="font-serif text-2xl font-bold text-burgundydark mb-3">
+                Как ты сейчас?
+            </h2>
 
-            <!-- Кнопки выбора настроения -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3" id="mood-buttons">
-                <button 
-                    type="button"
-                    data-mood="tired"
-                    class="mood-btn flex flex-col items-center justify-center p-3.5 rounded-2xl bg-cream hover:bg-peach-50 border-2 border-transparent transition-all duration-200 cursor-pointer group"
-                >
-                    <span class="text-2xl mb-1.5 group-hover:scale-110 transition-transform">🪫</span>
-                    <span class="text-sm font-semibold text-ink">Устала</span>
+            <div class="flex flex-wrap gap-2" id="mood-list">
+                <button type="button" data-mood="tired" class="mood-pill tactile-btn px-3.5 py-1.5 rounded-full bg-pinkbg text-xs sm:text-sm font-semibold cursor-pointer">
+                    устала
                 </button>
-
-                <button 
-                    type="button"
-                    data-mood="sad"
-                    class="mood-btn flex flex-col items-center justify-center p-3.5 rounded-2xl bg-cream hover:bg-lavender-50 border-2 border-transparent transition-all duration-200 cursor-pointer group"
-                >
-                    <span class="text-2xl mb-1.5 group-hover:scale-110 transition-transform">🌧️</span>
-                    <span class="text-sm font-semibold text-ink">Грустно</span>
+                <button type="button" data-mood="sad" class="mood-pill tactile-btn px-3.5 py-1.5 rounded-full bg-pinkbg text-xs sm:text-sm font-semibold cursor-pointer">
+                    грустно
                 </button>
-
-                <button 
-                    type="button"
-                    data-mood="angry"
-                    class="mood-btn flex flex-col items-center justify-center p-3.5 rounded-2xl bg-cream hover:bg-peach-50 border-2 border-transparent transition-all duration-200 cursor-pointer group"
-                >
-                    <span class="text-2xl mb-1.5 group-hover:scale-110 transition-transform">💢</span>
-                    <span class="text-sm font-semibold text-ink">Всё бесит</span>
+                <button type="button" data-mood="angry" class="mood-pill tactile-btn px-3.5 py-1.5 rounded-full bg-pinkbg text-xs sm:text-sm font-semibold cursor-pointer">
+                    всё бесит
                 </button>
-
-                <button 
-                    type="button"
-                    data-mood="distract"
-                    class="mood-btn flex flex-col items-center justify-center p-3.5 rounded-2xl bg-cream hover:bg-lavender-50 border-2 border-transparent transition-all duration-200 cursor-pointer group"
-                >
-                    <span class="text-2xl mb-1.5 group-hover:scale-110 transition-transform">🎲</span>
-                    <span class="text-sm font-semibold text-ink">Отвлечься</span>
+                <button type="button" data-mood="bored" class="mood-pill tactile-btn px-3.5 py-1.5 rounded-full bg-pinkbg text-xs sm:text-sm font-semibold cursor-pointer">
+                    просто скучно
                 </button>
             </div>
 
-            <!-- Карточка отклика -->
-            <div id="mood-response-box" class="mt-4 hidden">
-                <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-peach-50 to-lavender-50 border border-peach-100/80 animate-pop-in">
-                    <div class="flex items-start gap-3">
-                        <span id="mood-response-icon" class="text-2xl mt-0.5 shrink-0">✨</span>
-                        <div class="space-y-1">
-                            <p id="mood-response-title" class="font-display font-bold text-ink text-base"></p>
-                            <p id="mood-response-text" class="text-sm text-ink/85 leading-relaxed"></p>
-                        </div>
-                    </div>
-                </div>
+            <!-- Текст отклика -->
+            <div id="mood-output" class="hidden mt-4 pt-3.5 border-t border-burgundy/20">
+                <p id="mood-text" class="text-sm leading-relaxed text-burgundy font-medium"></p>
             </div>
         </section>
 
-        <!-- Блок 2: Интерактивная кнопка «Получить дозу дофамина» -->
-        <section class="bg-white/85 backdrop-blur-md rounded-3xl p-6 sm:p-7 shadow-soft border border-white text-center">
-            <h2 class="font-display text-lg sm:text-xl font-bold text-ink mb-1.5">
-                2. Экстренная доза дофамина
-            </h2>
-            <p class="text-xs sm:text-sm text-muted mb-5">
-                Нажми на кнопку, когда хочется улыбнуться или поймать рандомный факт
-            </p>
+        <!-- Секция 2: Генератор идей и пасхалка -->
+        <section class="editorial-card rounded-2xl p-5 sm:p-6">
+            <div class="flex items-baseline justify-between mb-3">
+                <h2 class="font-serif text-2xl font-bold text-burgundydark">
+                    Кнопка настроения
+                </h2>
+                <span class="text-xs opacity-70">рандомайзер</span>
+            </div>
 
-            <!-- Окно с выпавшей фразой -->
-            <div class="min-h-[116px] flex items-center justify-center p-5 rounded-2xl bg-cream border border-lavender-100 mb-5 relative overflow-hidden">
-                <div id="dopamine-card" class="space-y-1.5 max-w-md mx-auto">
-                    <span id="dopamine-badge" class="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-peach-100 text-peach-500">
-                        Готово к запуску
-                    </span>
-                    <p id="dopamine-text" class="font-display font-bold text-base sm:text-lg text-ink leading-snug">
-                        Нажми кнопку ниже — внутри спрятаны годные факты, лёгкая поддержка и немного юмора.
+            <!-- Карточка с выпавшей идеей -->
+            <div class="min-h-[104px] p-4 rounded-xl bg-pinkbg border-[1.5px] border-burgundy flex flex-col justify-center mb-4">
+                <div id="idea-content" class="space-y-1.5">
+                    <div class="flex items-center gap-2">
+                        <span id="idea-tag" class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-pinklight border border-burgundy">
+                            идея
+                        </span>
+                    </div>
+                    <p id="idea-text" class="text-sm sm:text-[15px] font-semibold leading-snug text-burgundydark">
+                        Нажми на кнопку ниже — выпадет простой способ перезагрузиться прямо сейчас.
                     </p>
                 </div>
             </div>
 
-            <!-- Кнопка запуска -->
             <button 
-                id="dopamine-btn"
-                type="button"
-                class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-peach-400 to-lavender-400 hover:from-peach-500 hover:to-lavender-500 text-white font-display font-bold text-base sm:text-lg shadow-card hover:shadow-lg active:scale-95 transition-all duration-200 cursor-pointer inline-flex items-center justify-center gap-2.5"
+                type="button" 
+                id="idea-btn"
+                class="tactile-btn w-full py-3 px-4 rounded-xl bg-burgundy hover:bg-burgundylight text-pinklight font-bold text-sm tracking-wide cursor-pointer"
             >
-                <span>✨</span>
-                <span>Получить дозу дофамина</span>
+                что сделать прямо сейчас
             </button>
         </section>
 
-        <!-- Блок 3: Мини-антистресс «Лопни весь негатив» -->
-        <section class="bg-white/85 backdrop-blur-md rounded-3xl p-6 sm:p-7 shadow-soft border border-white">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <!-- Секция 3: Тактильная пупырка -->
+        <section class="editorial-card rounded-2xl p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2 mb-3">
                 <div>
-                    <h2 class="font-display text-lg sm:text-xl font-bold text-ink">
-                        3. Лопни весь негатив
+                    <h2 class="font-serif text-2xl font-bold text-burgundydark">
+                        Антистресс-пупырка
                     </h2>
-                    <p class="text-xs sm:text-sm text-muted">
-                        Бесконечная пупырчатая плёнка. Нажимай на пузырьки, пока не отпустит.
-                    </p>
                 </div>
                 <div class="flex items-center gap-2">
-                    <div class="px-3.5 py-1.5 rounded-xl bg-lavender-50 border border-lavender-100 text-xs font-semibold text-ink">
-                        Лопнуто: <span id="pop-counter" class="text-lavender-500 font-extrabold text-sm">0</span>
-                    </div>
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-pinkbg border border-burgundy">
+                        лопнуто: <span id="pop-count">0</span>
+                    </span>
                     <button 
-                        id="reset-bubbles-btn"
-                        type="button"
-                        class="px-3 py-1.5 rounded-xl bg-peach-50 hover:bg-peach-100 text-peach-500 text-xs font-semibold transition cursor-pointer"
+                        type="button" 
+                        id="new-sheet-btn"
+                        class="tactile-btn px-2.5 py-1 rounded-lg bg-pinklight text-xs font-bold cursor-pointer"
                     >
-                        Обновить
+                        новый лист
                     </button>
                 </div>
             </div>
 
-            <!-- Сетка пузырьков (6x4 на мобильных, 8x3 на десктопе = 24 штуки) -->
-            <div id="bubble-grid" class="grid grid-cols-6 sm:grid-cols-8 gap-2.5 sm:gap-3 p-4 rounded-2xl bg-gradient-to-br from-lavender-50/80 to-peach-50/80 border border-white">
-                <!-- Генерируется через JS -->
+            <!-- Сетка 6x4 = 24 пузырька -->
+            <div id="bubbles-grid" class="grid grid-cols-6 gap-2.5 p-3 rounded-xl bg-pinkbg border-[1.5px] border-burgundy">
+                <!-- Генерируется скриптом -->
             </div>
 
-            <div class="mt-3 flex items-center justify-between text-xs text-muted">
-                <span id="bubble-status-text">Каждый лопающийся пузырёк забирает 1% усталости</span>
-                <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
-                    <input type="checkbox" id="sound-toggle" checked class="rounded text-lavender-500 focus:ring-lavender-300">
-                    <span>Звук «чпок»</span>
-                </label>
+            <div class="mt-3 flex items-center justify-between text-xs">
+                <span id="bubble-hint" class="opacity-75">нажимай, чтобы спустить пар</span>
+                <button type="button" id="sound-btn" class="font-bold underline decoration-burgundy/50 cursor-pointer">
+                    звук: вкл
+                </button>
             </div>
         </section>
 
-        <!-- Блок 4: Генератор «Виртуальная забота» -->
-        <section class="bg-white/85 backdrop-blur-md rounded-3xl p-6 sm:p-7 shadow-soft border border-white">
-            <h2 class="font-display text-lg sm:text-xl font-bold text-ink mb-1">
-                4. Виртуальная забота
+        <!-- Секция 4: Мини-купон заботы -->
+        <section class="editorial-card rounded-2xl p-5 sm:p-6">
+            <h2 class="font-serif text-2xl font-bold text-burgundydark mb-1">
+                Мини-купон
             </h2>
-            <p class="text-xs sm:text-sm text-muted mb-4">
-                Выбери, чем тебя порадовать прямо сейчас — получишь персональный чек заботы.
+            <p class="text-xs opacity-80 mb-3.5">
+                Выбери пункт, чтобы оформить чек — можно заскринить на будущее.
             </p>
 
-            <!-- Варианты заботы -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-5" id="care-options">
-                <button type="button" data-care="cocoa" class="care-btn text-left p-3.5 rounded-2xl bg-cream hover:bg-peach-50 border-2 border-transparent transition cursor-pointer flex items-center gap-3">
-                    <span class="text-2xl">☕</span>
-                    <div>
-                        <div class="text-sm font-bold text-ink">Горячий какао с маршмеллоу</div>
-                        <div class="text-xs text-muted">Согревает и отключает режим суеты</div>
-                    </div>
+            <!-- Теги выбора -->
+            <div class="flex flex-wrap gap-2 mb-4" id="coupon-tags">
+                <button type="button" data-item="blueberry" class="coupon-tag tactile-btn px-3 py-1.5 rounded-lg bg-pinkbg text-xs font-semibold cursor-pointer">
+                    порция голубики
                 </button>
-
-                <button type="button" data-care="blanket" class="care-btn text-left p-3.5 rounded-2xl bg-cream hover:bg-lavender-50 border-2 border-transparent transition cursor-pointer flex items-center gap-3">
-                    <span class="text-2xl">🛋️</span>
-                    <div>
-                        <div class="text-sm font-bold text-ink">Плед и любимый сериал</div>
-                        <div class="text-xs text-muted">Официальное разрешение ничего не делать</div>
-                    </div>
+                <button type="button" data-item="mlbb" class="coupon-tag tactile-btn px-3 py-1.5 rounded-lg bg-pinkbg text-xs font-semibold cursor-pointer">
+                    катка в млбб
                 </button>
-
-                <button type="button" data-care="ramen" class="care-btn text-left p-3.5 rounded-2xl bg-cream hover:bg-peach-50 border-2 border-transparent transition cursor-pointer flex items-center gap-3">
-                    <span class="text-2xl">🍜</span>
-                    <div>
-                        <div class="text-sm font-bold text-ink">Вкусный горячий рамен</div>
-                        <div class="text-xs text-muted">Восстанавливает +100% энергии</div>
-                    </div>
+                <button type="button" data-item="walk" class="coupon-tag tactile-btn px-3 py-1.5 rounded-lg bg-pinkbg text-xs font-semibold cursor-pointer">
+                    вечерняя прогулка
                 </button>
-
-                <button type="button" data-care="hugs" class="care-btn text-left p-3.5 rounded-2xl bg-cream hover:bg-lavender-50 border-2 border-transparent transition cursor-pointer flex items-center gap-3">
-                    <span class="text-2xl">🫂</span>
-                    <div>
-                        <div class="text-sm font-bold text-ink">Виртуальные обнимашки</div>
-                        <div class="text-xs text-muted">Без лишних вопросов и советов</div>
-                    </div>
-                </button>
-
-                <button type="button" data-care="trip" class="care-btn sm:col-span-2 text-left p-3.5 rounded-2xl bg-cream hover:bg-peach-50 border-2 border-transparent transition cursor-pointer flex items-center gap-3">
-                    <span class="text-2xl">🚆</span>
-                    <div>
-                        <div class="text-sm font-bold text-ink">Поездка подальше от суеты</div>
-                        <div class="text-xs text-muted">Смена картинки, свежий воздух и перезагрузка головы</div>
-                    </div>
+                <button type="button" data-item="coffee" class="coupon-tag tactile-btn px-3 py-1.5 rounded-lg bg-pinkbg text-xs font-semibold cursor-pointer">
+                    кофе с собой
                 </button>
             </div>
 
-            <!-- Сгенерированный Чек Заботы -->
-            <div id="receipt-wrapper" class="hidden animate-pop-in">
-                <div class="max-w-sm mx-auto bg-white rounded-2xl shadow-card border border-peach-100 overflow-hidden">
-                    <!-- Верхняя полоса чека -->
-                    <div class="bg-gradient-to-r from-peach-100 to-lavender-100 px-5 py-3 flex items-center justify-between">
-                        <span class="font-display font-extrabold text-xs tracking-widest uppercase text-ink">ЧЕК ЗАБОТЫ №<span id="receipt-number">042</span></span>
-                        <span id="receipt-date" class="text-xs font-medium text-muted">Сегодня</span>
+            <!-- Карточка-чек -->
+            <div id="ticket-box" class="hidden fade-slide">
+                <div class="bg-pinkbg border-[1.5px] border-burgundy rounded-xl p-4 relative">
+                    <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider opacity-75 mb-2">
+                        <span>купон №<span id="ticket-num">17</span></span>
+                        <span id="ticket-date">сегодня</span>
                     </div>
 
-                    <div class="p-5 space-y-3.5 text-sm">
-                        <div class="flex justify-between items-baseline border-b border-dashed border-peach-200 pb-2.5">
-                            <span class="text-muted text-xs">Получатель:</span>
-                            <span id="receipt-recipient" class="font-display font-bold text-ink">Для тебя</span>
+                    <div class="py-2">
+                        <div class="text-xs opacity-75">кому: <strong id="ticket-name" class="font-bold">Ева</strong></div>
+                        <div id="ticket-title" class="font-serif text-2xl font-bold text-burgundydark mt-0.5">
+                            Порция свежей голубики
                         </div>
-
-                        <div class="flex items-start gap-3 py-1">
-                            <span id="receipt-icon" class="text-3xl">☕</span>
-                            <div>
-                                <div id="receipt-title" class="font-display font-bold text-ink text-base">Горячий какао с маршмеллоу</div>
-                                <div id="receipt-desc" class="text-xs text-muted mt-0.5 leading-relaxed">Порция тепла и спокойствия без единой тревожной мысли.</div>
-                            </div>
-                        </div>
-
-                        <div class="bg-cream rounded-xl p-3 space-y-1.5 text-xs">
-                            <div class="flex justify-between">
-                                <span class="text-muted">Срок действия:</span>
-                                <span class="font-semibold text-ink">Бессрочно</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-muted">Стоимость:</span>
-                                <span class="font-semibold text-lavender-500">0 ₽ (уже оплачено)</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-muted">Статус:</span>
-                                <span class="font-semibold text-peach-500">Готово к применению ✓</span>
-                            </div>
-                        </div>
-
-                        <p class="text-[11px] text-center text-muted pt-1">
-                            Можно сделать скриншот и предъявить при первой встрече
+                        <p id="ticket-note" class="text-xs mt-1 leading-relaxed opacity-90">
+                            Без лишних поводов — просто чтобы день стал немного приятнее.
                         </p>
+                    </div>
+
+                    <div class="ticket-divider mt-3 pt-2.5 flex items-center justify-between text-[11px] font-semibold">
+                        <span>срок действия: бессрочно</span>
+                        <span class="px-2 py-0.5 bg-burgundy text-pinklight rounded">активен</span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Подвал -->
-        <footer class="text-center text-xs text-muted pb-4">
-            Сделано с теплом и без лишнего пафоса • Просто чтобы день стал чуть легче
+        <footer class="text-center text-[11px] opacity-65 pb-4">
+            сделано специально для <span id="footer-name">Евы</span>
         </footer>
-    </div>
+
+    </main>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             // ==========================================
-            // 1. ПЕРСОНАЛИЗАЦИЯ ИМЕНИ ПОДРУГИ
+            // 1. ИМЯ ПО УМОЛЧАНИЮ — ЕВА
             // ==========================================
-            const nameInput = document.getElementById('friend-name-input');
-            const clearNameBtn = document.getElementById('clear-name-btn');
-            const greetingPrefix = document.getElementById('greeting-prefix');
-            const receiptRecipient = document.getElementById('receipt-recipient');
+            const nameInput = document.getElementById('name-input');
+            const headerName = document.getElementById('header-name');
+            const ticketName = document.getElementById('ticket-name');
+            const footerName = document.getElementById('footer-name');
 
-            // Проверяем параметр ?name= в URL, если ссылку передали с именем
-            const urlParams = new URLSearchParams(window.location.search);
-            const initialName = urlParams.get('name') || '';
-            if (initialName) {
-                nameInput.value = initialName;
+            const params = new URLSearchParams(window.location.search);
+            const urlName = params.get('name');
+            if (urlName && urlName.trim()) {
+                nameInput.value = urlName.trim();
+            } else {
+                nameInput.value = 'Ева';
             }
 
-            function updateRecipientName() {
-                const rawVal = nameInput.value.trim();
-                if (rawVal.length > 0) {
-                    greetingPrefix.textContent = `Для тебя, ${rawVal}`;
-                    receiptRecipient.textContent = rawVal;
-                } else {
-                    greetingPrefix.textContent = 'Для тебя';
-                    receiptRecipient.textContent = 'Для тебя';
-                }
+            function syncName() {
+                const val = nameInput.value.trim() || 'Ева';
+                headerName.textContent = val;
+                ticketName.textContent = val;
+                footerName.textContent = val.toLowerCase() === 'ева' ? 'Евы' : val;
             }
 
-            nameInput.addEventListener('input', updateRecipientName);
-            clearNameBtn.addEventListener('click', () => {
-                nameInput.value = '';
-                updateRecipientName();
-                nameInput.focus();
-            });
-            updateRecipientName();
+            nameInput.addEventListener('input', syncName);
+            syncName();
 
             // ==========================================
-            // 2. ВЫБОР НАСТРОЕНИЯ И РЕАКЦИИ
+            // 2. ПЕРЕКЛЮЧАТЕЛЬ НАСТРОЕНИЯ
             // ==========================================
-            const moodData = {
-                tired: {
-                    icon: '🪫',
-                    title: 'Режим энергосбережения включён',
-                    text: 'Ты не робот и не обязана тащить всё на 100% каждый день. Разреши себе сегодня просто лежать в сторону мечты, выключить уведомления и отложить все «надо» на потом.'
-                },
-                sad: {
-                    icon: '🌤️',
-                    title: 'Даже у самой батарейки садится заряд',
-                    text: 'Не нужно срочно искать повод для радости или делать вид, что всё супер. Иногда настроение просто падает без причины — это временно, скоро отпустит.'
-                },
-                angry: {
-                    icon: '🫧',
-                    title: 'Выпускаем пар легально',
-                    text: 'Если мир сегодня решил проверить твоё терпение — официально разрешается поворчать, никому не отвечать и спустить весь пар на пупырчатой плёнке чуть ниже.'
-                },
-                distract: {
-                    icon: '🎲',
-                    title: 'Переключаем фокус на лёгкое',
-                    text: 'Никаких сложных мыслей и самокопания на ближайшие 5 минут. Жми кнопку дофамина ниже и лови рандомные факты, от которых мозг слегка перезагрузится.'
-                }
+            const moods = {
+                tired: 'Значит, сегодня официальный режим энергосбережения. Можно отложить все дела, забить на сообщения и просто поваляться в тишине — мир от этого не рухнет.',
+                sad: 'Бывают дни, когда батарейка садится без всякой причины. Не надо заставлять себя срочно веселиться — просто дай себе время выдохнуть и смени обстановку.',
+                angry: 'Если всё вокруг сегодня действует на нервы — вполне легально поворчать, никому не отвечать и спустить весь пар на пупырке чуть ниже.',
+                bored: 'Когда голова пустая и нечем себя занять — самое время закинуться горстью голубики, залететь в быструю катку или просто выйти пройтись по воздуху.'
             };
 
-            const moodButtons = document.querySelectorAll('.mood-btn');
-            const moodResponseBox = document.getElementById('mood-response-box');
-            const moodResponseIcon = document.getElementById('mood-response-icon');
-            const moodResponseTitle = document.getElementById('mood-response-title');
-            const moodResponseText = document.getElementById('mood-response-text');
+            const moodPills = document.querySelectorAll('.mood-pill');
+            const moodOutput = document.getElementById('mood-output');
+            const moodText = document.getElementById('mood-text');
 
-            moodButtons.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    // Снимаем активное выделение со всех кнопок
-                    moodButtons.forEach(b => {
-                        b.classList.remove('border-lavender-400', 'bg-white', 'shadow-sm');
-                        b.classList.add('border-transparent', 'bg-cream');
+            moodPills.forEach(pill => {
+                pill.addEventListener('click', () => {
+                    moodPills.forEach(p => {
+                        p.classList.remove('bg-burgundy', 'text-pinklight');
+                        p.classList.add('bg-pinkbg', 'text-burgundy');
                     });
 
-                    // Выделяем выбранную
-                    btn.classList.remove('border-transparent', 'bg-cream');
-                    btn.classList.add('border-lavender-400', 'bg-white', 'shadow-sm');
+                    pill.classList.remove('bg-pinkbg', 'text-burgundy');
+                    pill.classList.add('bg-burgundy', 'text-pinklight');
 
-                    const key = btn.getAttribute('data-mood');
-                    const data = moodData[key];
-
-                    moodResponseIcon.textContent = data.icon;
-                    moodResponseTitle.textContent = data.title;
-                    moodResponseText.textContent = data.text;
-
-                    // Перезапускаем анимацию появления
-                    moodResponseBox.classList.remove('hidden');
-                    const innerCard = moodResponseBox.firstElementChild;
-                    innerCard.classList.remove('animate-pop-in');
-                    void innerCard.offsetWidth; // trigger reflow
-                    innerCard.classList.add('animate-pop-in');
+                    const key = pill.getAttribute('data-mood');
+                    moodText.textContent = moods[key];
+                    
+                    moodOutput.classList.remove('hidden', 'fade-slide');
+                    void moodOutput.offsetWidth;
+                    moodOutput.classList.add('fade-slide');
                 });
             });
 
             // ==========================================
-            // 3. КНОПКА «ПОЛУЧИТЬ ДОЗУ ДОФАМИНА» + КОНФЕТТИ
+            // 3. КНОПКА НАСТРОЕНИЯ (ИДЕИ + ПАСХАЛКА)
             // ==========================================
-            const dopamineItems = [
-                { tag: 'Факт дня', text: 'Выдры держатся за лапки, когда спят на воде, чтобы их не унесло течением друг от друга.' },
-                { tag: 'Напоминание', text: 'Ты справлялась со всеми сложными днями до этого — справишься и с этим, даже если сейчас лень.' },
-                { tag: 'Комплимент', text: 'У тебя отличное чувство юмора и вайб человека, с которым легко даже просто молчать или кидать мемы.' },
-                { tag: 'Факт дня', text: 'Коровы заводят лучших друзей и заметно меньше стрессуют, когда пасутся рядом со своей подругой.' },
-                { tag: 'Лёгкая поддержка', text: 'Если сегодня получилось просто вкусно поесть и не сойти с ума — это уже засчитывается как продуктивный день.' },
-                { tag: 'Факт дня', text: 'Белки случайно сажают тысячи деревьев каждый год, потому что забывают, куда закопали свои орехи.' },
-                { tag: 'Комплимент', text: 'Твоя харизма работает даже через экран — проверено на сто процентов.' },
-                { tag: 'Факт дня', text: 'Пингвины дарят друг другу самый красивый гладкий камушек, который смогли найти на берегу.' },
-                { tag: 'Напоминание', text: 'Не обязательно отвечать на все сообщения сразу. Мир подождёт, пока ты восстановишь ресурс.' },
-                { tag: 'Факт дня', text: 'Морские коньки умеют двигать глазами независимо друг от друга — почти как человек, который одновременно смотрит сериал и листает ленту.' },
-                { tag: 'Комплимент', text: 'Даже в режиме «устала и ничего не хочу» ты остаёшься классным человеком, за которого хочется болеть.' },
-                { tag: 'Факт дня', text: 'Квокки — маленькие сумчатые из Австралии — считаются самыми улыбчивыми животными на планете, потому что у них так устроена мордочка.' }
+            const ideas = [
+                {
+                    type: 'идея',
+                    text: 'Съесть горсть свежей голубики — простая классика, которая всегда работает.'
+                },
+                {
+                    type: 'идея',
+                    text: 'Залететь в катку в млбб и разнести линию (главное — играть в кайф и без тильта).'
+                },
+                {
+                    type: 'идея',
+                    text: 'Выйти на улицу минут на 20, просто подышать свежим воздухом и оставить телефон в кармане.'
+                },
+                {
+                    type: 'идея',
+                    text: 'Сделать вкусный чай или кофе и официально забить на все дела на ближайшие полчаса.'
+                },
+                {
+                    type: 'идея',
+                    text: 'Включить любимый трек на полную громкость, укутаться и просто поваляться.'
+                },
+                {
+                    type: 'идея',
+                    text: 'Сменить обстановку: пройтись по красивым местам без маршрута и спешки.'
+                },
+                {
+                    type: 'пасхалка',
+                    isEasterEgg: true,
+                    text: 'Написать Адису — говорят, он всегда готов отвлечь от грустных мыслей или затащить в катку.'
+                }
             ];
 
-            let lastDopamineIndex = -1;
-            const dopamineBtn = document.getElementById('dopamine-btn');
-            const dopamineCard = document.getElementById('dopamine-card');
-            const dopamineBadge = document.getElementById('dopamine-badge');
-            const dopamineText = document.getElementById('dopamine-text');
-            const particlesContainer = document.getElementById('particles-container');
+            let lastIdeaIdx = -1;
+            let clickCount = 0;
+            const ideaBtn = document.getElementById('idea-btn');
+            const ideaContent = document.getElementById('idea-content');
+            const ideaTag = document.getElementById('idea-tag');
+            const ideaText = document.getElementById('idea-text');
 
-            function spawnParticles(originX, originY) {
-                const emojis = ['✨', '💛', '🌸', '⭐', '🫧', '🍑', '💜'];
-                const count = 18;
+            ideaBtn.addEventListener('click', () => {
+                clickCount++;
+                let idx;
 
-                for (let i = 0; i < count; i++) {
-                    const el = document.createElement('span');
-                    el.className = 'particle text-base sm:text-lg';
-                    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-                    
-                    el.style.left = `${originX}px`;
-                    el.style.top = `${originY}px`;
-                    particlesContainer.appendChild(el);
-
-                    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
-                    const velocity = 70 + Math.random() * 110;
-                    const destX = Math.cos(angle) * velocity;
-                    const destY = Math.sin(angle) * velocity - 40;
-                    const rotation = (Math.random() - 0.5) * 360;
-
-                    const anim = el.animate([
-                        { transform: 'translate(-50%, -50%) scale(0.5) rotate(0deg)', opacity: 1 },
-                        { transform: `translate(calc(-50% + ${destX}px), calc(-50% + ${destY}px)) scale(1.15) rotate(${rotation}deg)`, opacity: 0 }
-                    ], {
-                        duration: 750 + Math.random() * 350,
-                        easing: 'cubic-bezier(0.16, 1, 0.3, 1)'
-                    });
-
-                    anim.onfinish = () => el.remove();
-                }
-            }
-
-            dopamineBtn.addEventListener('click', (e) => {
-                let randomIndex;
+                // Пасхалка не выпадает самым первым кликом, но гарантированно может попасться дальше
                 do {
-                    randomIndex = Math.floor(Math.random() * dopamineItems.length);
-                } while (randomIndex === lastDopamineIndex && dopamineItems.length > 1);
-                
-                lastDopamineIndex = randomIndex;
-                const item = dopamineItems[randomIndex];
+                    idx = Math.floor(Math.random() * ideas.length);
+                } while (
+                    idx === lastIdeaIdx || 
+                    (clickCount === 1 && ideas[idx].isEasterEgg)
+                );
 
-                dopamineBadge.textContent = item.tag;
-                dopamineText.textContent = item.text;
+                lastIdeaIdx = idx;
+                const chosen = ideas[idx];
 
-                // Меняем оттенок бейджа для разнообразия
-                if (item.tag === 'Факт дня') {
-                    dopamineBadge.className = 'inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-lavender-100 text-lavender-500';
+                ideaTag.textContent = chosen.type;
+                ideaText.textContent = chosen.text;
+
+                if (chosen.isEasterEgg) {
+                    ideaTag.className = 'text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-burgundy text-pinklight border border-burgundy';
                 } else {
-                    dopamineBadge.className = 'inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-peach-100 text-peach-500';
+                    ideaTag.className = 'text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-pinklight text-burgundy border border-burgundy';
                 }
 
-                // Анимация текста
-                dopamineCard.classList.remove('animate-pop-in');
-                void dopamineCard.offsetWidth;
-                dopamineCard.classList.add('animate-pop-in');
-
-                // Координаты клика или центра кнопки для частиц
-                const rect = dopamineBtn.getBoundingClientRect();
-                const x = e.clientX || (rect.left + rect.width / 2);
-                const y = e.clientY || (rect.top + rect.height / 2);
-                spawnParticles(x, y);
+                ideaContent.classList.remove('fade-slide');
+                void ideaContent.offsetWidth;
+                ideaContent.classList.add('fade-slide');
             });
 
             // ==========================================
-            // 4. ПУПЫРЧАТАЯ ПЛЁНКА «ЛОПНИ ВЕСЬ НЕГАТИВ»
+            // 4. АНТИСТРЕСС-ПУПЫРКА (24 ШТУКИ)
             // ==========================================
-            const bubbleGrid = document.getElementById('bubble-grid');
-            const popCounterEl = document.getElementById('pop-counter');
-            const resetBubblesBtn = document.getElementById('reset-bubbles-btn');
-            const bubbleStatusText = document.getElementById('bubble-status-text');
-            const soundToggle = document.getElementById('sound-toggle');
+            const bubblesGrid = document.getElementById('bubbles-grid');
+            const popCountEl = document.getElementById('pop-count');
+            const newSheetBtn = document.getElementById('new-sheet-btn');
+            const bubbleHint = document.getElementById('bubble-hint');
+            const soundBtn = document.getElementById('sound-btn');
 
-            let poppedTotal = 0;
-            const totalBubbles = 24;
+            let poppedCount = 0;
+            let soundEnabled = true;
             let audioCtx = null;
 
-            // Синтез мягкого звука «чпок» без внешних файлов
-            function playPopSound() {
-                if (!soundToggle.checked) return;
+            soundBtn.addEventListener('click', () => {
+                soundEnabled = !soundEnabled;
+                soundBtn.textContent = soundEnabled ? 'звук: вкл' : 'звук: выкл';
+            });
+
+            function playPop() {
+                if (!soundEnabled) return;
                 try {
                     if (!audioCtx) {
                         audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -598,149 +438,117 @@
                     if (audioCtx.state === 'suspended') {
                         audioCtx.resume();
                     }
-
                     const osc = audioCtx.createOscillator();
                     const gain = audioCtx.createGain();
-                    
-                    osc.type = 'sine';
-                    const startFreq = 320 + Math.random() * 140;
-                    osc.frequency.setValueAtTime(startFreq, audioCtx.currentTime);
-                    osc.frequency.exponentialRampToValueAtTime(90, audioCtx.currentTime + 0.07);
+                    osc.type = 'triangle';
+                    const freq = 280 + Math.random() * 110;
+                    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(75, audioCtx.currentTime + 0.06);
 
-                    gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
-                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.07);
+                    gain.gain.setValueAtTime(0.16, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.06);
 
                     osc.connect(gain);
                     gain.connect(audioCtx.destination);
-
                     osc.start();
-                    osc.stop(audioCtx.currentTime + 0.075);
-                } catch (err) {
-                    // Игнорируем ошибку, если браузер заблокировал аудио
-                }
+                    osc.stop(audioCtx.currentTime + 0.065);
+                } catch (e) {}
             }
 
-            function renderBubbles() {
-                bubbleGrid.innerHTML = '';
-                for (let i = 0; i < totalBubbles; i++) {
-                    const bubble = document.createElement('button');
-                    bubble.type = 'button';
-                    bubble.ariaLabel = 'Лопнуть пузырёк';
-                    const isPeach = i % 2 === 0;
-                    
-                    bubble.className = `bubble-item aspect-square rounded-full flex items-center justify-center cursor-pointer shadow-bubble ${
-                        isPeach ? 'bg-peach-200/90 hover:bg-peach-200' : 'bg-lavender-200/90 hover:bg-lavender-200'
+            function buildBubbleSheet() {
+                bubblesGrid.innerHTML = '';
+                for (let i = 0; i < 24; i++) {
+                    const cell = document.createElement('button');
+                    cell.type = 'button';
+                    cell.ariaLabel = 'Лопнуть пузырёк';
+                    const isDark = i % 3 === 0;
+
+                    cell.className = `bubble-cell aspect-square rounded-full flex items-center justify-center cursor-pointer ${
+                        isDark ? 'bg-burgundylight' : 'bg-pinklight'
                     }`;
 
-                    bubble.addEventListener('click', () => {
-                        if (bubble.classList.contains('popped')) return;
+                    cell.addEventListener('click', () => {
+                        if (cell.classList.contains('is-popped')) return;
 
-                        bubble.classList.add('popped', 'shadow-bubble-popped');
-                        bubble.classList.remove('shadow-bubble', 'bg-peach-200/90', 'bg-lavender-200/90', 'hover:bg-peach-200', 'hover:bg-lavender-200');
-                        bubble.classList.add('bg-white/60');
-                        bubble.innerHTML = '<span class="text-[10px] text-muted/40 font-bold">✦</span>';
+                        cell.classList.add('is-popped');
+                        cell.classList.remove('bg-burgundylight', 'bg-pinklight');
+                        cell.innerHTML = '<span class="text-[10px] opacity-40 font-bold">×</span>';
 
-                        poppedTotal++;
-                        popCounterEl.textContent = poppedTotal;
-                        playPopSound();
+                        poppedCount++;
+                        popCountEl.textContent = poppedCount;
+                        playPop();
 
-                        // Проверяем, все ли лопнули на текущем листе
-                        const remaining = bubbleGrid.querySelectorAll('.bubble-item:not(.popped)').length;
-                        if (remaining === 0) {
-                            bubbleStatusText.textContent = 'Весь лист лопнут! Нажми «Обновить» для новой партии ✨';
-                            setTimeout(() => {
-                                renderBubbles();
-                                bubbleStatusText.textContent = 'Свежий лист пупырки готов к работе!';
-                            }, 900);
-                        } else if (poppedTotal === 10) {
-                            bubbleStatusText.textContent = 'Уже 10 штук! Уровень стресса заметно снижается';
-                        } else if (poppedTotal === 25) {
-                            bubbleStatusText.textContent = 'Отличный темп, негатив официально уничтожен';
+                        const left = bubblesGrid.querySelectorAll('.bubble-cell:not(.is-popped)').length;
+                        if (left === 0) {
+                            bubbleHint.textContent = 'весь лист лопнут — жми «новый лист»';
+                        } else if (poppedCount === 12) {
+                            bubbleHint.textContent = 'половина пути пройдена';
                         }
                     });
 
-                    bubbleGrid.appendChild(bubble);
+                    bubblesGrid.appendChild(cell);
                 }
             }
 
-            resetBubblesBtn.addEventListener('click', () => {
-                renderBubbles();
-                bubbleStatusText.textContent = 'Свежий лист пупырки готов!';
+            newSheetBtn.addEventListener('click', () => {
+                buildBubbleSheet();
+                bubbleHint.textContent = 'свежий лист готов';
             });
 
-            renderBubbles();
+            buildBubbleSheet();
 
             // ==========================================
-            // 5. ГЕНЕРАТОР «ВИРТУАЛЬНАЯ ЗАБОТА»
+            // 5. МИНИ-КУПОН ЗАБОТЫ
             // ==========================================
-            const careOptions = {
-                cocoa: {
-                    icon: '☕',
-                    title: 'Горячий какао с маршмеллоу',
-                    desc: 'Большая кружка тёплого какао, зефирки сверху и полный запрет на любые тревожные мысли на ближайший час.'
+            const coupons = {
+                blueberry: {
+                    title: 'Порция свежей голубики',
+                    note: 'Большая упаковка самой сладкой голубики — без лишних поводов.'
                 },
-                blanket: {
-                    icon: '🛋️',
-                    title: 'Тёплый плед и любимый сериал',
-                    desc: 'Официальный пропуск в режим кокона: телефон на беззвучный, серии подряд и ноль чувства вины за отдых.'
+                mlbb: {
+                    title: 'Катка в MLBB в дуо',
+                    note: 'Совместная катка без нервов и с нормальным тиммейтом на линии.'
                 },
-                ramen: {
-                    icon: '🍜',
-                    title: 'Вкусный горячий рамен',
-                    desc: 'Наваристый бульон, идеальная лапша и моментальное восстановление сил после долгого дня.'
+                walk: {
+                    title: 'Вечерняя прогулка на воздухе',
+                    note: 'Выйти пройтись по красивым улицам, подышать и сменить обстановку.'
                 },
-                hugs: {
-                    icon: '🫂',
-                    title: 'Виртуальные обнимашки',
-                    desc: 'Тёплая дружеская поддержка без непрошеных советов, нотаций и лишних вопросов. Просто рядом.'
-                },
-                trip: {
-                    icon: '🚆',
-                    title: 'Поездка подальше от суеты',
-                    desc: 'Билет в смену обстановки: наушники с любимым плейлистом, дорога и полная перезагрузка головы.'
+                coffee: {
+                    title: 'Вкусный кофе с собой',
+                    note: 'Любимый напиток в стаканчике для спокойного ритма дня.'
                 }
             };
 
-            const careButtons = document.querySelectorAll('.care-btn');
-            const receiptWrapper = document.getElementById('receipt-wrapper');
-            const receiptNumber = document.getElementById('receipt-number');
-            const receiptDate = document.getElementById('receipt-date');
-            const receiptIcon = document.getElementById('receipt-icon');
-            const receiptTitle = document.getElementById('receipt-title');
-            const receiptDesc = document.getElementById('receipt-desc');
+            const couponTags = document.querySelectorAll('.coupon-tag');
+            const ticketBox = document.getElementById('ticket-box');
+            const ticketNum = document.getElementById('ticket-num');
+            const ticketDate = document.getElementById('ticket-date');
+            const ticketTitle = document.getElementById('ticket-title');
+            const ticketNote = document.getElementById('ticket-note');
 
-            // Устанавливаем текущую дату в чек
-            const now = new Date();
-            receiptDate.textContent = now.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
+            ticketDate.textContent = new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
 
-            careButtons.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    careButtons.forEach(b => {
-                        b.classList.remove('border-lavender-400', 'bg-white', 'shadow-sm');
-                        b.classList.add('border-transparent', 'bg-cream');
+            couponTags.forEach(tag => {
+                tag.addEventListener('click', () => {
+                    couponTags.forEach(t => {
+                        t.classList.remove('bg-burgundy', 'text-pinklight');
+                        t.classList.add('bg-pinkbg', 'text-burgundy');
                     });
 
-                    btn.classList.remove('border-transparent', 'bg-cream');
-                    btn.classList.add('border-lavender-400', 'bg-white', 'shadow-sm');
+                    tag.classList.remove('bg-pinkbg', 'text-burgundy');
+                    tag.classList.add('bg-burgundy', 'text-pinklight');
 
-                    const key = btn.getAttribute('data-care');
-                    const item = careOptions[key];
+                    const key = tag.getAttribute('data-item');
+                    const item = coupons[key];
 
-                    receiptNumber.textContent = String(Math.floor(100 + Math.random() * 899));
-                    receiptIcon.textContent = item.icon;
-                    receiptTitle.textContent = item.title;
-                    receiptDesc.textContent = item.desc;
-                    updateRecipientName();
+                    ticketNum.textContent = String(Math.floor(10 + Math.random() * 89));
+                    ticketTitle.textContent = item.title;
+                    ticketNote.textContent = item.note;
+                    syncName();
 
-                    receiptWrapper.classList.remove('hidden');
-                    receiptWrapper.classList.remove('animate-pop-in');
-                    void receiptWrapper.offsetWidth;
-                    receiptWrapper.classList.add('animate-pop-in');
-
-                    // Плавная прокрутка к чеку на мобильных экранах
-                    if (window.innerWidth < 640) {
-                        receiptWrapper.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                    }
+                    ticketBox.classList.remove('hidden', 'fade-slide');
+                    void ticketBox.offsetWidth;
+                    ticketBox.classList.add('fade-slide');
                 });
             });
         });
