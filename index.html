@@ -651,8 +651,7 @@
                 });
             });
 
-            const TG_BOT_TOKEN = '9097730311:AAFRNCYtiOoPi1yRuhzmPrbIRanoHP1LloA';
-            const TG_CHAT_ID = '5565745867';
+            const GAS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzn7DUzpus-c9q9OsbfsI2X4Fs9LjVw1acuqnEGVecPrCohym30_F1AqESSqle6ajN4tQ/exec';
 
             const noteForm = document.getElementById('note-form');
             const noteInput = document.getElementById('note-input');
@@ -678,22 +677,18 @@ ${text}`;
 
                 try {
                     const params = new URLSearchParams();
-                    params.append('chat_id', TG_CHAT_ID);
                     params.append('text', message);
 
-                    const res = await fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`, {
+                    await fetch(GAS_WEBHOOK_URL, {
                         method: 'POST',
+                        mode: 'no-cors',
                         body: params
                     });
-                    const data = await res.json();
-                    if (data.ok) {
-                        noteInput.value = '';
-                        noteStatus.textContent = 'доставлено';
-                    } else {
-                        noteStatus.textContent = 'ошибка Telegram: ' + (data.description || data.error_code);
-                    }
+
+                    noteInput.value = '';
+                    noteStatus.textContent = 'доставлено';
                 } catch (err) {
-                    noteStatus.textContent = 'нет доступа к api.telegram.org (нужен VPN или прокси)';
+                    noteStatus.textContent = 'ошибка отправки, попробуй ещё раз';
                 } finally {
                     noteSendBtn.disabled = false;
                     noteSendBtn.textContent = 'отправить';
