@@ -1,5 +1,3 @@
-index.html
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -422,27 +420,28 @@ index.html
             let poppedCount = 0;
             let noteIndex = 0;
             let soundEnabled = true;
-            const wavCache = new Map();
+            const dataUriCache = new Map();
 
             soundBtn.addEventListener('click', () => {
                 soundEnabled = !soundEnabled;
                 soundBtn.textContent = soundEnabled ? 'звук: вкл' : 'звук: выкл';
             });
 
-            function buildStepWavUrl(idx) {
-                if (wavCache.has(idx)) {
-                    return wavCache.get(idx);
+            function buildStepDataUri(idx) {
+                if (dataUriCache.has(idx)) {
+                    return dataUriCache.get(idx);
                 }
                 const step = moonlightScore[idx];
-                const sampleRate = 22050;
-                const duration = step.b ? 2.1 : (step.m ? 1.7 : 1.3);
+                const sampleRate = 44100;
+                const duration = step.b ? 2.0 : (step.m ? 1.6 : 1.25);
                 const numSamples = Math.floor(sampleRate * duration);
-                const buffer = new ArrayBuffer(44 + numSamples * 2);
-                const view = new DataView(buffer);
+                const byteLength = 44 + numSamples * 2;
+                const bytes = new Uint8Array(byteLength);
+                const view = new DataView(bytes.buffer);
 
                 const writeStr = (offset, str) => {
                     for (let i = 0; i < str.length; i++) {
-                        view.setUint8(offset + i, str.charCodeAt(i));
+                        bytes[offset + i] = str.charCodeAt(i);
                     }
                 };
 
@@ -466,42 +465,51 @@ index.html
                     const attack = t < 0.015 ? t / 0.015 : 1;
 
                     const envN = attack * Math.exp(-t * 2.4);
-                    let sample = (Math.sin(twoPi * step.n * t) + 0.35 * Math.sin(twoPi * step.n * 2 * t) + 0.12 * Math.sin(twoPi * step.n * 3 * t)) * 0.28 * envN;
+                    let sample = (Math.sin(twoPi * step.n * t) + 0.35 * Math.sin(twoPi * step.n * 2 * t) + 0.12 * Math.sin(twoPi * step.n * 3 * t)) * 0.32 * envN;
 
                     if (step.b) {
                         const envB = attack * Math.exp(-t * 1.4);
-                        sample += (Math.sin(twoPi * step.b * t) + 0.45 * Math.sin(twoPi * step.b * 2 * t)) * 0.26 * envB;
+                        sample += (Math.sin(twoPi * step.b * t) + 0.45 * Math.sin(twoPi * step.b * 2 * t)) * 0.30 * envB;
                     }
 
                     if (step.m) {
                         const envM = attack * Math.exp(-t * 1.8);
-                        sample += (Math.sin(twoPi * step.m * t) + 0.32 * Math.sin(twoPi * step.m * 2 * t) + 0.1 * Math.sin(twoPi * step.m * 3 * t)) * 0.34 * envM;
+                        sample += (Math.sin(twoPi * step.m * t) + 0.32 * Math.sin(twoPi * step.m * 2 * t) + 0.1 * Math.sin(twoPi * step.m * 3 * t)) * 0.38 * envM;
                     }
 
                     const clamped = Math.max(-0.98, Math.min(0.98, sample));
                     view.setInt16(44 + i * 2, clamped * 32767, true);
                 }
 
-                const blob = new Blob([buffer], { type: 'audio/wav' });
-                const url = URL.createObjectURL(blob);
-                wavCache.set(idx, url);
-                return url;
+                let binary = '';
+                const chunkSize = 0x8000;
+                for (let i = 0; i < bytes.length; i += chunkSize) {
+                    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+                }
+                const uri = 'data:audio/wav;base64,' + btoa(binary);
+                dataUriCache.set(idx, uri);
+                return uri;
             }
+
+            // Прогреваем первую ноту заранее, чтобы клик был мгновенным
+            buildStepDataUri(0);
 
             function playMoonlightNote() {
                 if (!soundEnabled) return;
                 const idx = noteIndex % moonlightScore.length;
                 noteIndex++;
                 try {
-                    const url = buildStepWavUrl(idx);
-                    const audio = new Audio(url);
-                    audio.volume = 0.85;
+                    const uri = buildStepDataUri(idx);
+                    const audio = new Audio(uri);
+                    audio.volume = 0.9;
                     const p = audio.play();
                     if (p && typeof p.catch === 'function') {
                         p.catch(err => {
                             bubbleHint.textContent = 'браузер заблокировал звук: ' + err.name;
                         });
                     }
+                    // Готовим следующую ноту в фоне
+                    setTimeout(() => buildStepDataUri(noteIndex % moonlightScore.length), 10);
                 } catch (e) {
                     bubbleHint.textContent = 'ошибка звука: ' + e.message;
                 }
@@ -604,4 +612,3 @@ index.html
     </script>
 </body>
 </html>
-
