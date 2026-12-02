@@ -252,6 +252,36 @@
             </div>
         </section>
 
+        <section class="editorial-card rounded-2xl p-5 sm:p-6">
+            <h2 class="font-serif text-2xl font-bold text-burgundydark mb-1">
+                Оставить записку
+            </h2>
+            <p class="text-xs opacity-80 mb-3.5">
+                Можно написать любую мысль, пожелание или просто выговориться — сообщение улетит напрямую Адису.
+            </p>
+
+            <form id="note-form" class="space-y-3">
+                <textarea
+                    id="note-input"
+                    rows="3"
+                    maxlength="1000"
+                    placeholder="Напиши сюда всё, что хочется..."
+                    class="w-full p-3 rounded-xl bg-pinkbg border-[1.5px] border-burgundy text-sm text-burgundydark placeholder:text-burgundy/45 focus:outline-none focus:bg-white transition resize-none"
+                ></textarea>
+
+                <div class="flex items-center justify-between gap-3">
+                    <span id="note-status" class="text-xs font-medium opacity-80"></span>
+                    <button
+                        type="submit"
+                        id="note-send-btn"
+                        class="tactile-btn ml-auto px-5 py-2.5 rounded-xl bg-burgundy hover:bg-burgundylight text-pinklight font-bold text-xs sm:text-sm tracking-wide cursor-pointer"
+                    >
+                        отправить
+                    </button>
+                </div>
+            </form>
+        </section>
+
         <footer class="text-center text-[11px] opacity-65 pb-4">
             сделано специально для <span id="footer-name">Евы</span>
         </footer>
@@ -491,7 +521,16 @@
                 return uri;
             }
 
-            // Прогреваем первую ноту заранее, чтобы клик был мгновенным
+            const audioPool = [];
+            for (let k = 0; k < 8; k++) {
+                const el = document.createElement('audio');
+                el.preload = 'auto';
+                el.style.display = 'none';
+                document.body.appendChild(el);
+                audioPool.push(el);
+            }
+            let poolIdx = 0;
+
             buildStepDataUri(0);
 
             function playMoonlightNote() {
@@ -500,16 +539,19 @@
                 noteIndex++;
                 try {
                     const uri = buildStepDataUri(idx);
-                    const audio = new Audio(uri);
-                    audio.volume = 0.9;
+                    const audio = audioPool[poolIdx % audioPool.length];
+                    poolIdx++;
+                    audio.pause();
+                    audio.src = uri;
+                    audio.currentTime = 0;
+                    audio.volume = 0.95;
                     const p = audio.play();
                     if (p && typeof p.catch === 'function') {
                         p.catch(err => {
                             bubbleHint.textContent = 'браузер заблокировал звук: ' + err.name;
                         });
                     }
-                    // Готовим следующую ноту в фоне
-                    setTimeout(() => buildStepDataUri(noteIndex % moonlightScore.length), 10);
+                    setTimeout(() => buildStepDataUri(noteIndex % moonlightScore.length), 15);
                 } catch (e) {
                     bubbleHint.textContent = 'ошибка звука: ' + e.message;
                 }
@@ -607,6 +649,55 @@
                     void ticketBox.offsetWidth;
                     ticketBox.classList.add('fade-slide');
                 });
+            });
+
+            const TG_BOT_TOKEN = '9097730311:AAFRNCYti0oPi1yRuhzmPrbIRanoHPILLoA';
+            const TG_CHAT_ID = '5565745867';
+
+            const noteForm = document.getElementById('note-form');
+            const noteInput = document.getElementById('note-input');
+            const noteStatus = document.getElementById('note-status');
+            const noteSendBtn = document.getElementById('note-send-btn');
+
+            noteForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const text = noteInput.value.trim();
+                if (!text) {
+                    noteStatus.textContent = 'сначала напиши хоть пару слов';
+                    return;
+                }
+
+                noteSendBtn.disabled = true;
+                noteSendBtn.textContent = 'отправка...';
+                noteStatus.textContent = '';
+
+                const sender = nameInput.value.trim() || 'Ева';
+                const message = `Записка со страницы (от: ${sender}):
+
+${text}`;
+
+                try {
+                    const res = await fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            chat_id: TG_CHAT_ID,
+                            text: message
+                        })
+                    });
+                    const data = await res.json();
+                    if (data.ok) {
+                        noteInput.value = '';
+                        noteStatus.textContent = 'доставлено';
+                    } else {
+                        noteStatus.textContent = 'не удалось отправить';
+                    }
+                } catch (err) {
+                    noteStatus.textContent = 'ошибка сети';
+                } finally {
+                    noteSendBtn.disabled = false;
+                    noteSendBtn.textContent = 'отправить';
+                }
             });
         });
     </script>
