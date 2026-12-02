@@ -193,11 +193,23 @@
                 </div>
             </div>
 
+            <div class="flex flex-wrap items-center gap-1.5 mb-3" id="sound-mode-list">
+                <button type="button" data-mode="pop" class="sound-mode-pill tactile-btn px-3 py-1 rounded-full bg-burgundy text-pinklight text-xs font-semibold cursor-pointer">
+                    пупырка
+                </button>
+                <button type="button" data-mode="moonlight" class="sound-mode-pill tactile-btn px-3 py-1 rounded-full bg-pinkbg text-burgundy text-xs font-semibold cursor-pointer">
+                    лунная соната
+                </button>
+                <button type="button" data-mode="noir" class="sound-mode-pill tactile-btn px-3 py-1 rounded-full bg-pinkbg text-burgundy text-xs font-semibold cursor-pointer">
+                    Noir — Anoufie
+                </button>
+            </div>
+
             <div id="bubbles-grid" class="grid grid-cols-6 gap-2.5 p-3 rounded-xl bg-pinkbg border-[1.5px] border-burgundy">
             </div>
 
             <div class="mt-3 flex items-center justify-between text-xs">
-                <span id="bubble-hint" class="opacity-75">лопай пузырьки — зазвучит «Лунная соната»</span>
+                <span id="bubble-hint" class="opacity-75">лопай пузырьки — классический чпок</span>
                 <button type="button" id="sound-btn" class="font-bold underline decoration-burgundy/50 cursor-pointer">
                     звук: вкл
                 </button>
@@ -447,24 +459,56 @@
                 { n: 207.65 }, { n: 261.63 }, { n: 311.13, m: 329.63 }
             ];
 
+            const noirScore = [
+                { n: 293.66, b: 146.83 }, { n: 440.00 }, { n: 698.46, m: 349.23 }, { n: 659.25 },
+                { n: 587.33, b: 146.83 }, { n: 554.37 }, { n: 587.33 }, { n: 659.25, m: 440.00 },
+                { n: 698.46, b: 146.83, m: 349.23 }, { n: 659.25 }, { n: 587.33 }, { n: 440.00 },
+                { n: 698.46, b: 146.83, m: 293.66 }, { n: 659.25 }, { n: 587.33 }, { n: 440.00 },
+                { n: 783.99, b: 98.00, m: 392.00 }, { n: 698.46 }, { n: 659.25 }, { n: 587.33 },
+                { n: 466.16, b: 98.00, m: 293.66 }, { n: 587.33 }, { n: 783.99 }, { n: 698.46 },
+                { n: 698.46, b: 116.54, m: 349.23 }, { n: 659.25 }, { n: 587.33 }, { n: 523.25 },
+                { n: 587.33, b: 116.54, m: 293.66 }, { n: 698.46 }, { n: 880.00 }, { n: 783.99 },
+                { n: 659.25, b: 110.00, m: 329.63 }, { n: 698.46 }, { n: 783.99 }, { n: 698.46 },
+                { n: 659.25, b: 110.00, m: 277.18 }, { n: 587.33 }, { n: 554.37 }, { n: 659.25 },
+                { n: 587.33, b: 146.83, m: 349.23 }, { n: 440.00 }, { n: 349.23 }, { n: 293.66, b: 73.42, m: 440.00 }
+            ];
+
             let poppedCount = 0;
-            let noteIndex = 0;
+            let moonlightIndex = 0;
+            let noirIndex = 0;
+            let soundMode = 'pop';
             let soundEnabled = true;
             const dataUriCache = new Map();
+
+            const modeHints = {
+                pop: 'лопай пузырьки — классический чпок',
+                moonlight: 'лопай пузырьки — зазвучит «Лунная соната»',
+                noir: 'лопай пузырьки — зазвучит «Noir — Anoufie»'
+            };
+
+            const soundModePills = document.querySelectorAll('.sound-mode-pill');
+            soundModePills.forEach(pill => {
+                pill.addEventListener('click', () => {
+                    soundModePills.forEach(p => {
+                        p.classList.remove('bg-burgundy', 'text-pinklight');
+                        p.classList.add('bg-pinkbg', 'text-burgundy');
+                    });
+                    pill.classList.remove('bg-pinkbg', 'text-burgundy');
+                    pill.classList.add('bg-burgundy', 'text-pinklight');
+
+                    soundMode = pill.getAttribute('data-mode');
+                    bubbleHint.textContent = modeHints[soundMode];
+                    if (soundMode === 'moonlight') buildMelodyDataUri('moonlight', moonlightIndex % moonlightScore.length);
+                    if (soundMode === 'noir') buildMelodyDataUri('noir', noirIndex % noirScore.length);
+                });
+            });
 
             soundBtn.addEventListener('click', () => {
                 soundEnabled = !soundEnabled;
                 soundBtn.textContent = soundEnabled ? 'звук: вкл' : 'звук: выкл';
             });
 
-            function buildStepDataUri(idx) {
-                if (dataUriCache.has(idx)) {
-                    return dataUriCache.get(idx);
-                }
-                const step = moonlightScore[idx];
-                const sampleRate = 44100;
-                const duration = step.b ? 2.0 : (step.m ? 1.6 : 1.25);
-                const numSamples = Math.floor(sampleRate * duration);
+            function encodeWavMono(sampleRate, numSamples, renderSample) {
                 const byteLength = 44 + numSamples * 2;
                 const bytes = new Uint8Array(byteLength);
                 const view = new DataView(bytes.buffer);
@@ -489,24 +533,8 @@
                 writeStr(36, 'data');
                 view.setUint32(40, numSamples * 2, true);
 
-                const twoPi = 2 * Math.PI;
                 for (let i = 0; i < numSamples; i++) {
-                    const t = i / sampleRate;
-                    const attack = t < 0.015 ? t / 0.015 : 1;
-
-                    const envN = attack * Math.exp(-t * 2.4);
-                    let sample = (Math.sin(twoPi * step.n * t) + 0.35 * Math.sin(twoPi * step.n * 2 * t) + 0.12 * Math.sin(twoPi * step.n * 3 * t)) * 0.32 * envN;
-
-                    if (step.b) {
-                        const envB = attack * Math.exp(-t * 1.4);
-                        sample += (Math.sin(twoPi * step.b * t) + 0.45 * Math.sin(twoPi * step.b * 2 * t)) * 0.30 * envB;
-                    }
-
-                    if (step.m) {
-                        const envM = attack * Math.exp(-t * 1.8);
-                        sample += (Math.sin(twoPi * step.m * t) + 0.32 * Math.sin(twoPi * step.m * 2 * t) + 0.1 * Math.sin(twoPi * step.m * 3 * t)) * 0.38 * envM;
-                    }
-
+                    const sample = renderSample(i, i / sampleRate);
                     const clamped = Math.max(-0.98, Math.min(0.98, sample));
                     view.setInt16(44 + i * 2, clamped * 32767, true);
                 }
@@ -516,13 +544,79 @@
                 for (let i = 0; i < bytes.length; i += chunkSize) {
                     binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
                 }
-                const uri = 'data:audio/wav;base64,' + btoa(binary);
-                dataUriCache.set(idx, uri);
+                return 'data:audio/wav;base64,' + btoa(binary);
+            }
+
+            function buildPopDataUri(variant) {
+                const key = 'pop_' + variant;
+                if (dataUriCache.has(key)) return dataUriCache.get(key);
+
+                const sampleRate = 44100;
+                const duration = 0.14;
+                const numSamples = Math.floor(sampleRate * duration);
+                const baseFreq = 250 + variant * 32;
+                let phase = 0;
+
+                const uri = encodeWavMono(sampleRate, numSamples, (i, t) => {
+                    const snap = t < 0.012 ? Math.sin(2 * Math.PI * 1650 * t) * Math.exp(-t * 280) * 0.45 : 0;
+                    const instFreq = baseFreq * Math.exp(t * 16.5);
+                    phase += (2 * Math.PI * instFreq) / sampleRate;
+                    const env = (t < 0.004 ? t / 0.004 : 1) * Math.exp(-t * 36);
+                    const body = (Math.sin(phase) + 0.25 * Math.sin(phase * 2)) * env * 0.78;
+                    return snap + body;
+                });
+
+                dataUriCache.set(key, uri);
+                return uri;
+            }
+
+            function buildMelodyDataUri(mode, idx) {
+                const key = mode + '_' + idx;
+                if (dataUriCache.has(key)) {
+                    return dataUriCache.get(key);
+                }
+                const score = mode === 'noir' ? noirScore : moonlightScore;
+                const step = score[idx];
+                const sampleRate = 44100;
+                const isNoir = mode === 'noir';
+                const duration = isNoir
+                    ? (step.b ? 1.85 : (step.m ? 1.45 : 1.15))
+                    : (step.b ? 2.0 : (step.m ? 1.6 : 1.25));
+                const numSamples = Math.floor(sampleRate * duration);
+                const twoPi = 2 * Math.PI;
+                const decayN = isNoir ? 2.5 : 2.4;
+                const decayB = isNoir ? 1.5 : 1.4;
+                const decayM = isNoir ? 1.9 : 1.8;
+
+                const uri = encodeWavMono(sampleRate, numSamples, (i, t) => {
+                    const attack = t < 0.014 ? t / 0.014 : 1;
+
+                    const envN = attack * Math.exp(-t * decayN);
+                    let sample = (
+                        Math.sin(twoPi * step.n * t) +
+                        (isNoir ? 0.38 : 0.35) * Math.sin(twoPi * step.n * 2 * t) +
+                        (isNoir ? 0.14 : 0.12) * Math.sin(twoPi * step.n * 3 * t)
+                    ) * 0.33 * envN;
+
+                    if (step.b) {
+                        const envB = attack * Math.exp(-t * decayB);
+                        sample += (Math.sin(twoPi * step.b * t) + 0.45 * Math.sin(twoPi * step.b * 2 * t)) * 0.32 * envB;
+                    }
+
+                    if (step.m) {
+                        const envM = attack * Math.exp(-t * decayM);
+                        sample += (Math.sin(twoPi * step.m * t) + 0.32 * Math.sin(twoPi * step.m * 2 * t) + 0.1 * Math.sin(twoPi * step.m * 3 * t)) * 0.36 * envM;
+                    }
+
+                    return sample;
+                });
+
+                dataUriCache.set(key, uri);
                 return uri;
             }
 
             const audioPool = [];
-            for (let k = 0; k < 8; k++) {
+            for (let k = 0; k < 10; k++) {
                 const el = document.createElement('audio');
                 el.preload = 'auto';
                 el.style.display = 'none';
@@ -531,14 +625,29 @@
             }
             let poolIdx = 0;
 
-            buildStepDataUri(0);
+            for (let v = 0; v < 5; v++) buildPopDataUri(v);
+            buildMelodyDataUri('moonlight', 0);
+            buildMelodyDataUri('noir', 0);
 
-            function playMoonlightNote() {
+            function playBubbleSound() {
                 if (!soundEnabled) return;
-                const idx = noteIndex % moonlightScore.length;
-                noteIndex++;
                 try {
-                    const uri = buildStepDataUri(idx);
+                    let uri;
+                    if (soundMode === 'pop') {
+                        const variant = poppedCount % 5;
+                        uri = buildPopDataUri(variant);
+                    } else if (soundMode === 'noir') {
+                        const idx = noirIndex % noirScore.length;
+                        noirIndex++;
+                        uri = buildMelodyDataUri('noir', idx);
+                        setTimeout(() => buildMelodyDataUri('noir', noirIndex % noirScore.length), 15);
+                    } else {
+                        const idx = moonlightIndex % moonlightScore.length;
+                        moonlightIndex++;
+                        uri = buildMelodyDataUri('moonlight', idx);
+                        setTimeout(() => buildMelodyDataUri('moonlight', moonlightIndex % moonlightScore.length), 15);
+                    }
+
                     const audio = audioPool[poolIdx % audioPool.length];
                     poolIdx++;
                     audio.pause();
@@ -551,7 +660,6 @@
                             bubbleHint.textContent = 'браузер заблокировал звук: ' + err.name;
                         });
                     }
-                    setTimeout(() => buildStepDataUri(noteIndex % moonlightScore.length), 15);
                 } catch (e) {
                     bubbleHint.textContent = 'ошибка звука: ' + e.message;
                 }
@@ -574,15 +682,18 @@
 
                         cell.classList.add('is-popped');
                         cell.classList.remove('bg-burgundylight', 'bg-pinklight');
-                        cell.innerHTML = '<span class="text-[10px] opacity-45 font-bold">♪</span>';
+                        const mark = soundMode === 'pop' ? '•' : '♪';
+                        cell.innerHTML = `<span class="text-[10px] opacity-45 font-bold">${mark}</span>`;
 
                         poppedCount++;
                         popCountEl.textContent = poppedCount;
-                        playMoonlightNote();
+                        playBubbleSound();
 
                         const left = bubblesGrid.querySelectorAll('.bubble-cell:not(.is-popped)').length;
                         if (left === 0) {
-                            bubbleHint.textContent = 'лист сыгран — жми «новый лист» для продолжения мелодии';
+                            bubbleHint.textContent = soundMode === 'pop'
+                                ? 'весь лист лопнут — жми «новый лист»'
+                                : 'лист сыгран — жми «новый лист» для продолжения мелодии';
                         } else if (poppedCount === 12) {
                             bubbleHint.textContent = 'половина листа позади';
                         }
@@ -594,7 +705,9 @@
 
             newSheetBtn.addEventListener('click', () => {
                 buildBubbleSheet();
-                bubbleHint.textContent = 'свежий лист готов — соната звучит дальше';
+                bubbleHint.textContent = soundMode === 'pop'
+                    ? 'свежий лист пупырки готов'
+                    : 'свежий лист готов — мелодия звучит дальше';
             });
 
             buildBubbleSheet();
