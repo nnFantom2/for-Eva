@@ -1,12 +1,12 @@
+index.html
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ева — небольшой перерыв от суеты</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Шрифты: Cormorant Garamond (акцентный) + Manrope (основной интерфейс) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -36,20 +36,17 @@
         body {
             background-color: #F6DCE2;
             color: #4A1220;
-            /* Тонкая бумажная текстура-точка для живого журнального вида */
             background-image: radial-gradient(#4A122014 1px, transparent 1px);
             background-size: 18px 18px;
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* Тактильная карточка с чётким контуром */
         .editorial-card {
             background-color: #FCEEF2;
             border: 1.5px solid #4A1220;
             box-shadow: 4px 4px 0px #4A1220;
         }
 
-        /* Тактильная кнопка с эффектом физического нажатия */
         .tactile-btn {
             border: 1.5px solid #4A1220;
             box-shadow: 3px 3px 0px #4A1220;
@@ -61,7 +58,6 @@
             box-shadow: 1px 1px 0px #4A1220;
         }
 
-        /* Пупырка */
         .bubble-cell {
             border: 1.5px solid #4A1220;
             box-shadow: 2px 2px 0px #4A1220;
@@ -79,7 +75,6 @@
             border-color: #4A122066;
         }
 
-        /* Плавное появление блока */
         @keyframes fadeSlide {
             from { opacity: 0; transform: translateY(4px); }
             to { opacity: 1; transform: translateY(0); }
@@ -88,7 +83,6 @@
             animation: fadeSlide 0.25s ease-out forwards;
         }
 
-        /* Пунктирная линия отрыва на купоне */
         .ticket-divider {
             border-top: 1.5px dashed #4A1220;
         }
@@ -96,17 +90,14 @@
 </head>
 <body class="min-h-screen py-6 px-4 sm:py-10">
 
-    <!-- Центральный мобильный контейнер -->
     <main class="max-w-[480px] mx-auto space-y-6">
 
-        <!-- Шапка -->
         <header class="editorial-card rounded-2xl p-5 sm:p-6">
             <div class="flex items-center justify-between gap-2 mb-3">
                 <span class="text-[11px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full border border-burgundy bg-pinkbg">
                     карманный антистресс
                 </span>
 
-                <!-- Инлайн-поле имени (сразу заполнено как Ева) -->
                 <div class="flex items-center gap-1.5 text-xs">
                     <span class="opacity-70">для:</span>
                     <input 
@@ -128,7 +119,6 @@
             </p>
         </header>
 
-        <!-- Секция 1: Переключатель состояния -->
         <section class="editorial-card rounded-2xl p-5 sm:p-6">
             <h2 class="font-serif text-2xl font-bold text-burgundydark mb-3">
                 Как ты сейчас?
@@ -149,13 +139,11 @@
                 </button>
             </div>
 
-            <!-- Текст отклика -->
             <div id="mood-output" class="hidden mt-4 pt-3.5 border-t border-burgundy/20">
                 <p id="mood-text" class="text-sm leading-relaxed text-burgundy font-medium"></p>
             </div>
         </section>
 
-        <!-- Секция 2: Генератор идей и пасхалка -->
         <section class="editorial-card rounded-2xl p-5 sm:p-6">
             <div class="flex items-baseline justify-between mb-3">
                 <h2 class="font-serif text-2xl font-bold text-burgundydark">
@@ -164,7 +152,6 @@
                 <span class="text-xs opacity-70">рандомайзер</span>
             </div>
 
-            <!-- Карточка с выпавшей идеей -->
             <div class="min-h-[104px] p-4 rounded-xl bg-pinkbg border-[1.5px] border-burgundy flex flex-col justify-center mb-4">
                 <div id="idea-content" class="space-y-1.5">
                     <div class="flex items-center gap-2">
@@ -187,7 +174,6 @@
             </button>
         </section>
 
-        <!-- Секция 3: Тактильная пупырка -->
         <section class="editorial-card rounded-2xl p-5 sm:p-6">
             <div class="flex items-center justify-between gap-2 mb-3">
                 <div>
@@ -209,20 +195,17 @@
                 </div>
             </div>
 
-            <!-- Сетка 6x4 = 24 пузырька -->
             <div id="bubbles-grid" class="grid grid-cols-6 gap-2.5 p-3 rounded-xl bg-pinkbg border-[1.5px] border-burgundy">
-                <!-- Генерируется скриптом -->
             </div>
 
             <div class="mt-3 flex items-center justify-between text-xs">
-                <span id="bubble-hint" class="opacity-75">нажимай, чтобы спустить пар</span>
+                <span id="bubble-hint" class="opacity-75">лопай пузырьки — зазвучит «Лунная соната»</span>
                 <button type="button" id="sound-btn" class="font-bold underline decoration-burgundy/50 cursor-pointer">
                     звук: вкл
                 </button>
             </div>
         </section>
 
-        <!-- Секция 4: Мини-купон заботы -->
         <section class="editorial-card rounded-2xl p-5 sm:p-6">
             <h2 class="font-serif text-2xl font-bold text-burgundydark mb-1">
                 Мини-купон
@@ -231,7 +214,6 @@
                 Выбери пункт, чтобы оформить чек — можно заскринить на будущее.
             </p>
 
-            <!-- Теги выбора -->
             <div class="flex flex-wrap gap-2 mb-4" id="coupon-tags">
                 <button type="button" data-item="blueberry" class="coupon-tag tactile-btn px-3 py-1.5 rounded-lg bg-pinkbg text-xs font-semibold cursor-pointer">
                     порция голубики
@@ -247,7 +229,6 @@
                 </button>
             </div>
 
-            <!-- Карточка-чек -->
             <div id="ticket-box" class="hidden fade-slide">
                 <div class="bg-pinkbg border-[1.5px] border-burgundy rounded-xl p-4 relative">
                     <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider opacity-75 mb-2">
@@ -281,9 +262,6 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // ==========================================
-            // 1. ИМЯ ПО УМОЛЧАНИЮ — ЕВА
-            // ==========================================
             const nameInput = document.getElementById('name-input');
             const headerName = document.getElementById('header-name');
             const ticketName = document.getElementById('ticket-name');
@@ -307,9 +285,6 @@
             nameInput.addEventListener('input', syncName);
             syncName();
 
-            // ==========================================
-            // 2. ПЕРЕКЛЮЧАТЕЛЬ НАСТРОЕНИЯ
-            // ==========================================
             const moods = {
                 tired: 'Значит, сегодня официальный режим энергосбережения. Можно отложить все дела, забить на сообщения и просто поваляться в тишине — мир от этого не рухнет.',
                 sad: 'Бывают дни, когда батарейка садится без всякой причины. Не надо заставлять себя срочно веселиться — просто дай себе время выдохнуть и смени обстановку.',
@@ -340,9 +315,6 @@
                 });
             });
 
-            // ==========================================
-            // 3. КНОПКА НАСТРОЕНИЯ (ИДЕИ + ПАСХАЛКА)
-            // ==========================================
             const ideas = [
                 {
                     type: 'идея',
@@ -386,7 +358,6 @@
                 clickCount++;
                 let idx;
 
-                // Пасхалка не выпадает самым первым кликом, но гарантированно может попасться дальше
                 do {
                     idx = Math.floor(Math.random() * ideas.length);
                 } while (
@@ -411,48 +382,129 @@
                 ideaContent.classList.add('fade-slide');
             });
 
-            // ==========================================
-            // 4. АНТИСТРЕСС-ПУПЫРКА (24 ШТУКИ)
-            // ==========================================
             const bubblesGrid = document.getElementById('bubbles-grid');
             const popCountEl = document.getElementById('pop-count');
             const newSheetBtn = document.getElementById('new-sheet-btn');
             const bubbleHint = document.getElementById('bubble-hint');
             const soundBtn = document.getElementById('sound-btn');
 
+            const moonlightScore = [
+                { n: 207.65, b: 138.59 }, { n: 277.18 }, { n: 329.63 },
+                { n: 207.65 }, { n: 277.18 }, { n: 329.63 },
+                { n: 207.65 }, { n: 277.18 }, { n: 329.63 },
+                { n: 207.65 }, { n: 277.18 }, { n: 329.63 },
+                { n: 207.65, b: 123.47 }, { n: 277.18 }, { n: 329.63 },
+                { n: 207.65 }, { n: 277.18 }, { n: 329.63 },
+                { n: 207.65 }, { n: 277.18 }, { n: 329.63 },
+                { n: 207.65 }, { n: 277.18 }, { n: 329.63 },
+                { n: 220.00, b: 110.00 }, { n: 277.18 }, { n: 329.63 },
+                { n: 220.00 }, { n: 277.18 }, { n: 329.63 },
+                { n: 220.00, b: 92.50 }, { n: 293.66 }, { n: 369.99 },
+                { n: 220.00 }, { n: 293.66 }, { n: 369.99 },
+                { n: 207.65, b: 103.83 }, { n: 261.63 }, { n: 369.99 },
+                { n: 207.65 }, { n: 277.18 }, { n: 329.63 },
+                { n: 207.65 }, { n: 277.18 }, { n: 311.13 },
+                { n: 185.00 }, { n: 261.63 }, { n: 311.13 },
+                { n: 207.65, b: 138.59 }, { n: 277.18 }, { n: 329.63 },
+                { n: 207.65 }, { n: 277.18 }, { n: 329.63 },
+                { n: 207.65 }, { n: 277.18 }, { n: 329.63, m: 415.30 },
+                { n: 207.65 }, { n: 277.18 }, { n: 329.63, m: 415.30 },
+                { n: 220.00, b: 110.00 }, { n: 277.18 }, { n: 329.63, m: 440.00 },
+                { n: 220.00 }, { n: 277.18 }, { n: 329.63 },
+                { n: 220.00 }, { n: 293.66 }, { n: 369.99, m: 440.00 },
+                { n: 220.00 }, { n: 293.66 }, { n: 369.99 },
+                { n: 207.65, b: 103.83 }, { n: 277.18 }, { n: 329.63, m: 415.30 },
+                { n: 207.65 }, { n: 277.18 }, { n: 329.63, m: 369.99 },
+                { n: 207.65 }, { n: 277.18 }, { n: 311.13, m: 329.63 },
+                { n: 207.65 }, { n: 261.63 }, { n: 311.13, m: 329.63 }
+            ];
+
             let poppedCount = 0;
+            let noteIndex = 0;
             let soundEnabled = true;
-            let audioCtx = null;
+            const wavCache = new Map();
 
             soundBtn.addEventListener('click', () => {
                 soundEnabled = !soundEnabled;
                 soundBtn.textContent = soundEnabled ? 'звук: вкл' : 'звук: выкл';
             });
 
-            function playPop() {
+            function buildStepWavUrl(idx) {
+                if (wavCache.has(idx)) {
+                    return wavCache.get(idx);
+                }
+                const step = moonlightScore[idx];
+                const sampleRate = 22050;
+                const duration = step.b ? 2.1 : (step.m ? 1.7 : 1.3);
+                const numSamples = Math.floor(sampleRate * duration);
+                const buffer = new ArrayBuffer(44 + numSamples * 2);
+                const view = new DataView(buffer);
+
+                const writeStr = (offset, str) => {
+                    for (let i = 0; i < str.length; i++) {
+                        view.setUint8(offset + i, str.charCodeAt(i));
+                    }
+                };
+
+                writeStr(0, 'RIFF');
+                view.setUint32(4, 36 + numSamples * 2, true);
+                writeStr(8, 'WAVE');
+                writeStr(12, 'fmt ');
+                view.setUint32(16, 16, true);
+                view.setUint16(20, 1, true);
+                view.setUint16(22, 1, true);
+                view.setUint32(24, sampleRate, true);
+                view.setUint32(28, sampleRate * 2, true);
+                view.setUint16(32, 2, true);
+                view.setUint16(34, 16, true);
+                writeStr(36, 'data');
+                view.setUint32(40, numSamples * 2, true);
+
+                const twoPi = 2 * Math.PI;
+                for (let i = 0; i < numSamples; i++) {
+                    const t = i / sampleRate;
+                    const attack = t < 0.015 ? t / 0.015 : 1;
+
+                    const envN = attack * Math.exp(-t * 2.4);
+                    let sample = (Math.sin(twoPi * step.n * t) + 0.35 * Math.sin(twoPi * step.n * 2 * t) + 0.12 * Math.sin(twoPi * step.n * 3 * t)) * 0.28 * envN;
+
+                    if (step.b) {
+                        const envB = attack * Math.exp(-t * 1.4);
+                        sample += (Math.sin(twoPi * step.b * t) + 0.45 * Math.sin(twoPi * step.b * 2 * t)) * 0.26 * envB;
+                    }
+
+                    if (step.m) {
+                        const envM = attack * Math.exp(-t * 1.8);
+                        sample += (Math.sin(twoPi * step.m * t) + 0.32 * Math.sin(twoPi * step.m * 2 * t) + 0.1 * Math.sin(twoPi * step.m * 3 * t)) * 0.34 * envM;
+                    }
+
+                    const clamped = Math.max(-0.98, Math.min(0.98, sample));
+                    view.setInt16(44 + i * 2, clamped * 32767, true);
+                }
+
+                const blob = new Blob([buffer], { type: 'audio/wav' });
+                const url = URL.createObjectURL(blob);
+                wavCache.set(idx, url);
+                return url;
+            }
+
+            function playMoonlightNote() {
                 if (!soundEnabled) return;
+                const idx = noteIndex % moonlightScore.length;
+                noteIndex++;
                 try {
-                    if (!audioCtx) {
-                        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                    const url = buildStepWavUrl(idx);
+                    const audio = new Audio(url);
+                    audio.volume = 0.85;
+                    const p = audio.play();
+                    if (p && typeof p.catch === 'function') {
+                        p.catch(err => {
+                            bubbleHint.textContent = 'браузер заблокировал звук: ' + err.name;
+                        });
                     }
-                    if (audioCtx.state === 'suspended') {
-                        audioCtx.resume();
-                    }
-                    const osc = audioCtx.createOscillator();
-                    const gain = audioCtx.createGain();
-                    osc.type = 'triangle';
-                    const freq = 280 + Math.random() * 110;
-                    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-                    osc.frequency.exponentialRampToValueAtTime(75, audioCtx.currentTime + 0.06);
-
-                    gain.gain.setValueAtTime(0.16, audioCtx.currentTime);
-                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.06);
-
-                    osc.connect(gain);
-                    gain.connect(audioCtx.destination);
-                    osc.start();
-                    osc.stop(audioCtx.currentTime + 0.065);
-                } catch (e) {}
+                } catch (e) {
+                    bubbleHint.textContent = 'ошибка звука: ' + e.message;
+                }
             }
 
             function buildBubbleSheet() {
@@ -472,17 +524,17 @@
 
                         cell.classList.add('is-popped');
                         cell.classList.remove('bg-burgundylight', 'bg-pinklight');
-                        cell.innerHTML = '<span class="text-[10px] opacity-40 font-bold">×</span>';
+                        cell.innerHTML = '<span class="text-[10px] opacity-45 font-bold">♪</span>';
 
                         poppedCount++;
                         popCountEl.textContent = poppedCount;
-                        playPop();
+                        playMoonlightNote();
 
                         const left = bubblesGrid.querySelectorAll('.bubble-cell:not(.is-popped)').length;
                         if (left === 0) {
-                            bubbleHint.textContent = 'весь лист лопнут — жми «новый лист»';
+                            bubbleHint.textContent = 'лист сыгран — жми «новый лист» для продолжения мелодии';
                         } else if (poppedCount === 12) {
-                            bubbleHint.textContent = 'половина пути пройдена';
+                            bubbleHint.textContent = 'половина листа позади';
                         }
                     });
 
@@ -492,14 +544,11 @@
 
             newSheetBtn.addEventListener('click', () => {
                 buildBubbleSheet();
-                bubbleHint.textContent = 'свежий лист готов';
+                bubbleHint.textContent = 'свежий лист готов — соната звучит дальше';
             });
 
             buildBubbleSheet();
 
-            // ==========================================
-            // 5. МИНИ-КУПОН ЗАБОТЫ
-            // ==========================================
             const coupons = {
                 blueberry: {
                     title: 'Порция свежей голубики',
@@ -555,3 +604,4 @@
     </script>
 </body>
 </html>
+
